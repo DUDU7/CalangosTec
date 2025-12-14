@@ -3,30 +3,67 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - CalangosTec.Web</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@ViewData["Title"] - Calangos Tec</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/CalangosTec.Web.styles.css" asp-append-version="true" />
 </head>
+
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CalangosTec.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+        <nav class="navbar navbar-expand-lg fixed-top glass-navbar" id="mainNav">
+            <div class="container">
+
+                <a class="navbar-brand d-flex align-items-center animate__animated animate__fadeInLeft" asp-controller="Home" asp-action="Index">
+                    <span class="brand-text">Calangos<span class="brand-highlight">Tec</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <i class="fa-solid fa-bars-staggered text-primary fs-3"></i>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 animate__animated animate__fadeInDown">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link custom-link" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-chart-pie me-1"></i> Dashboard
+                            </a>
                         </li>
+
+                        <li class="nav-item dropdown custom-dropdown">
+                            <a class="nav-link custom-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-layer-group me-1"></i> Gestão
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow-lg p-3 animate__animated animate__fadeInUp animate__faster">
+                                <li><h6 class="dropdown-header text-uppercase fw-bold text-muted" style="font-size: 0.7rem;">Cadastros</h6></li>
+                                <li><a class="dropdown-item rounded py-2" asp-controller="Doadores" asp-action="Index"><i class="fa-solid fa-user-group me-2 text-primary"></i>Doadores</a></li>
+                                <li><a class="dropdown-item rounded py-2" asp-controller="Doacoes" asp-action="Index"><i class="fa-solid fa-heart me-2 text-secondary"></i>Doações</a></li>
+                                <li><a class="dropdown-item rounded py-2" asp-controller="Donatarios" asp-action="Index"><i class="fa-solid fa-hand-holding-heart me-2 text-warning"></i>Beneficiários</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item rounded py-2" asp-controller="Funcionarios" asp-action="Index"><i class="fa-solid fa-id-badge me-2 text-info"></i>Equipe</a></li>
+                            </ul>
+                        </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link custom-link" asp-controller="Home" asp-action="Privacy">
+                                <i class="fa-solid fa-lock me-1"></i> Privacidade
+                            </a>
                         </li>
                     </ul>
+
+                    <div class="d-flex animate__animated animate__fadeInRight">
+                        <a href="/Doacoes/Create" class="btn btn-primary btn-glow rounded-pill px-4 fw-bold">
+                            <i class="fa-solid fa-plus me-2"></i> Nova Doação
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -37,14 +74,123 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer-section">
         <div class="container">
-            &copy; 2025 - CalangosTec.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="footer-content pt-5 pb-5">
+                <div class="row">
+
+                    <div class="col-xl-4 col-lg-4 mb-50 animate__animated animate__fadeInUp">
+                        <div class="footer-widget">
+                            <div class="footer-logo mb-3">
+                                <a href="#" class="text-white text-decoration-none">
+                                    <span class="fw-bold fs-3">Calangos<span class="text-primary">Tec</span></span>
+                                </a>
+                            </div>
+                            <div class="footer-text">
+                                <p class="text-secondary">Transformando a gestão de ONGs com tecnologia de ponta, transparência e eficiência. Juntos fazemos mais.</p>
+                            </div>
+                            <div class="footer-social-icon mt-4">
+                                <span>Siga-nos:</span>
+                                <a href="#" class="social-btn facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" class="social-btn twitter"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" class="social-btn instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="social-btn github"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-2 col-md-6 mb-30 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="footer-widget">
+                            <div class="footer-widget-heading">
+                                <h3>Links Úteis</h3>
+                            </div>
+                            <ul class="footer-links">
+                                <li><a href="/Home"><i class="fa-solid fa-angle-right me-2"></i>Dashboard</a></li>
+                                <li><a href="/Doacoes"><i class="fa-solid fa-angle-right me-2"></i>Doações</a></li>
+                                <li><a href="/Funcionarios"><i class="fa-solid fa-angle-right me-2"></i>Equipe</a></li>
+                                <li><a href="/Donatarios"><i class="fa-solid fa-angle-right me-2"></i>Beneficiários</a></li>
+                                <li><a href="/Home/Privacy"><i class="fa-solid fa-angle-right me-2"></i>Privacidade</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 mb-30 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                        <div class="footer-widget">
+                            <div class="footer-widget-heading">
+                                <h3>Contato</h3>
+                            </div>
+                            <ul class="footer-contact">
+                                <li class="d-flex mb-3">
+                                    <i class="fa-solid fa-phone mt-1 me-3 text-primary"></i>
+                                    <span>+55 (61) 9999-9999</span>
+                                </li>
+                                <li class="d-flex mb-3">
+                                    <i class="fa-solid fa-envelope mt-1 me-3 text-primary"></i>
+                                    <span>contato@calangostec.com</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 mb-50 animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                        <div class="footer-widget">
+                            <div class="footer-widget-heading">
+                                <h3>Newsletter</h3>
+                            </div>
+                            <div class="footer-text mb-25">
+                                <p class="text-secondary mb-3">Receba atualizações sobre novas features e relatórios.</p>
+                            </div>
+                            <div class="subscribe-form">
+                                <form action="#">
+                                    <input type="text" placeholder="Seu E-mail">
+                                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6 text-center text-lg-start">
+                        <div class="copyright-text">
+                            <p>Copyright &copy; @DateTime.Now.Year, Todos os direitos reservados <a href="#">Calangos Tec</a></p>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 d-none d-lg-block text-end">
+                        <div class="footer-menu">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><a href="#">Home</a></li>
+                                <li class="list-inline-item"><a href="#">Termos</a></li>
+                                <li class="list-inline-item"><a href="#">Privacidade</a></li>
+                                <li class="list-inline-item"><a href="#">Suporte</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            var nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('navbar-scrolled');
+            } else {
+                nav.classList.remove('navbar-scrolled');
+            }
+        });
+    </script>
 </body>
 </html>

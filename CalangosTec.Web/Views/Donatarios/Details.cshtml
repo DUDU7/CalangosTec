@@ -1,0 +1,70 @@
+﻿@model CalangosTec.Models.Donatario
+
+@{
+    ViewData["Title"] = "Detalhes do Beneficiário";
+
+    // Gera inicial
+    string inicial = string.IsNullOrEmpty(Model.Nome) ? "?" : Model.Nome.Substring(0, 1).ToUpper();
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card border-0 shadow-lg animate__animated animate__fadeIn" style="border-radius: 20px; overflow: hidden;">
+                <div style="height: 100px; background: linear-gradient(135deg, #e17055, #fdcb6e);"></div>
+
+                <div class="card-body text-center" style="margin-top: -50px;">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle border border-4 border-white shadow-sm"
+                         style="width: 100px; height: 100px; background: #fff; color: #e17055; font-size: 2.5rem; font-weight: bold;">
+                        @inicial
+                    </div>
+
+                    <h3 class="fw-bold mt-3 text-dark">@Model.Nome</h3>
+                    <p class="text-muted mb-4"><i class="fa-solid fa-hashtag me-1"></i>ID: @Model.Id</p>
+
+                    <div class="text-start bg-light p-4 rounded-3 mb-4 border">
+
+                        <div class="mb-3">
+                            <small class="text-muted text-uppercase fw-bold ls-1" style="font-size: 0.7rem;">Documentação</small>
+                            <div class="d-flex align-items-center mt-1">
+                                <i class="fa-regular fa-id-card text-warning me-3 fs-5"></i>
+                                <span class="fw-bold text-dark">@(Model.Documento ?? "Não informado")</span>
+                            </div>
+                        </div>
+
+                        <hr class="text-muted opacity-25">
+
+                        <div class="mb-3">
+                            <small class="text-muted text-uppercase fw-bold ls-1" style="font-size: 0.7rem;">Contato</small>
+                            <div class="d-flex align-items-center mt-1">
+                                <i class="fa-solid fa-phone text-success me-3 fs-5"></i>
+                                <span class="fw-bold text-dark">@(Model.Telefone ?? "Não informado")</span>
+                            </div>
+                        </div>
+
+                        <hr class="text-muted opacity-25">
+
+                        <div>
+                            <small class="text-muted text-uppercase fw-bold ls-1" style="font-size: 0.7rem;">Localização</small>
+                            <div class="d-flex align-items-center mt-1">
+                                <i class="fa-solid fa-map-location-dot text-danger me-3 fs-5"></i>
+                                <span class="text-secondary">@(Model.Endereco ?? "Endereço não cadastrado")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-block">
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary rounded-pill px-4 me-md-2" style="background-color: #e17055; border-color: #e17055;">
+                            <i class="fa-solid fa-pen me-2"></i>Editar
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                            Voltar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

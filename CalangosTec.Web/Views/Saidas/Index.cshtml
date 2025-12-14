@@ -1,0 +1,193 @@
+﻿@model IEnumerable<CalangosTec.Models.Saida>
+
+@{
+    ViewData["Title"] = "Registro de Saídas";
+
+    var totalItens = Model.Sum(x => x.Quantidade);
+    var saidasHoje = Model.Count(x => x.DataSaida.Date == DateTime.Today);
+
+    var familiasAtendidas = Model.Select(x => x.DonatarioId).Distinct().Count();
+}
+
+<style>
+    .item-icon-gold {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f0932b 0%, #ffbe76 100%);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(240, 147, 43, 0.3);
+    }
+
+    .qty-badge-gold {
+        background: rgba(240, 147, 43, 0.1);
+        color: #f0932b;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .dest-link {
+        color: #636e72;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .dest-link:hover {
+            color: #f0932b;
+        }
+</style>
+
+<div class="d-flex justify-content-between align-items-end mb-4 animate__animated animate__fadeInDown">
+    <div>
+        <h6 class="text-uppercase text-muted ls-1 mb-1">Logística e Distribuição</h6>
+        <h2 class="fw-bold text-dark display-6">Saídas de <span style="color: #f0932b;">Estoque</span></h2>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-glow btn-lg text-white rounded-pill px-4" style="background: linear-gradient(135deg, #f0932b, #ffbe76); box-shadow: 0 4px 15px rgba(240, 147, 43, 0.4);">
+            <i class="fa-solid fa-paper-plane me-2"></i>Registrar Saída
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-5 animate__animated animate__fadeInUp">
+    <div class="col-md-4">
+        <div class="summary-card" style="border-left-color: #f0932b;">
+            <i class="fa-solid fa-truck-fast summary-icon" style="color: #f0932b;"></i>
+            <p class="summary-value">@totalItens</p>
+            <span class="summary-label">Itens Distribuídos</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card orange">
+            <i class="fa-solid fa-people-carry-box summary-icon" style="color: #e17055;"></i>
+            <p class="summary-value">@familiasAtendidas</p>
+            <span class="summary-label">Beneficiários Atendidos</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card blue">
+            <i class="fa-solid fa-clock-rotate-left summary-icon" style="color: #0984e3;"></i>
+            <p class="summary-value">@saidasHoje</p>
+            <span class="summary-label">Saídas Hoje</span>
+        </div>
+    </div>
+</div>
+
+<div class="animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="position-relative">
+            <i class="fa-solid fa-search text-muted position-absolute" style="left: 15px; top: 14px;"></i>
+            <input type="text" id="searchInput" class="search-float ps-5" placeholder="Buscar por item, beneficiário...">
+        </div>
+        <div class="text-muted small">
+            <i class="fa-solid fa-arrow-down text-warning me-1"></i> Histórico de entregas
+        </div>
+    </div>
+
+    <div class="glass-table-container">
+        <div class="table-responsive">
+            <table class="table-premium">
+                <thead style="background: linear-gradient(90deg, #f0932b 0%, #ffbe76 100%);">
+                    <tr>
+                        <th width="80" class="text-center">Item</th>
+                        <th>Detalhes do Produto</th>
+                        <th>Destino (Beneficiário)</th>
+                        <th>Data da Entrega</th>
+                        <th class="text-end pe-4">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="saidasTable">
+                    @foreach (var item in Model.OrderByDescending(x => x.DataSaida))
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <div class="item-icon-gold mx-auto">
+                                    <i class="fa-solid fa-box"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold text-dark" style="font-size: 1.05rem;">@item.NomeItem</span>
+                                    <div class="mt-1">
+                                        <span class="qty-badge-gold">
+                                            <i class="fa-solid fa-arrow-down"></i> @item.Quantidade un
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.Donatario != null)
+                                {
+                                    <a asp-controller="Donatarios" asp-action="Details" asp-route-id="@item.DonatarioId" class="dest-link" title="Ver Cadastro">
+                                        <i class="fa-solid fa-house-user"></i>
+                                        <div>
+                                            <span class="d-block">@(item.Donatario.Nome ?? "Não informado")</span>
+                                            <small class="text-muted" style="font-weight: normal; font-size: 0.8rem;">Doc: @(item.Donatario.Documento ?? "--")</small>
+                                        </div>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic">-- Não identificado --</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="fw-bold text-secondary">
+                                    @item.DataSaida.ToString("dd/MM/yyyy")
+                                </span>
+                                <br>
+                                <small class="text-muted">@item.DataSaida.ToString("HH:mm")</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action edit" title="Corrigir Saída">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-action details" title="Ver Recibo">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action delete" title="Cancelar Entrega">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-solid fa-wind fa-3x text-muted mb-3 opacity-25"></i>
+                <h5 class="text-muted fw-bold">Nenhuma saída registrada</h5>
+                <p class="text-muted">O histórico de distribuição está vazio.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#saidasTable tr');
+
+        rows.forEach(row => {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>

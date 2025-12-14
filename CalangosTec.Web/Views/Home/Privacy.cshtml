@@ -1,6 +1,348 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Central de Privacidade";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="position-relative overflow-hidden p-5 text-center bg-light" style="background: linear-gradient(135deg, #1e272e 0%, #000000 100%); color: white; border-radius: 0 0 50px 50px; margin-bottom: 50px;">
+    <div class="col-md-8 p-lg-5 mx-auto my-4 animate__animated animate__fadeIn">
+        <h1 class="display-3 fw-bold">Documentação Legal</h1>
+        <p class="lead fw-normal text-white-50 mb-4">Central de transparência e governança de dados do Calangos Tec.</p>
+        <span class="badge bg-success rounded-pill px-3 py-2">Atualizada em Dez/2025</span>
+    </div>
+    <div class="product-device shadow-sm d-none d-md-block"></div>
+    <div class="product-device product-device-2 shadow-sm d-none d-md-block"></div>
+</div>
+
+<div class="container doc-layout">
+
+    <aside class="doc-sidebar animate__animated animate__fadeInLeft">
+        <h6 class="text-uppercase text-muted fw-bold mb-3 ps-3" style="font-size: 0.8rem; letter-spacing: 1px;">Menu Geral</h6>
+
+        <nav class="nav flex-column">
+            <a href="#" class="doc-nav-link active" onclick="showSection('intro', this)">
+                <i class="fa-solid fa-house"></i> Visão Geral
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('coleta', this)">
+                <i class="fa-solid fa-database"></i> 1. Coleta de Dados
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('uso', this)">
+                <i class="fa-solid fa-server"></i> 2. Uso & Finalidade
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('compartilha', this)">
+                <i class="fa-solid fa-share-nodes"></i> 3. Compartilhamento
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('seguranca', this)">
+                <i class="fa-solid fa-shield-halved"></i> 4. Segurança (InfoSec)
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('cookies', this)">
+                <i class="fa-solid fa-cookie"></i> 5. Política de Cookies
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('lgpd', this)">
+                <i class="fa-solid fa-scale-balanced"></i> 6. Direitos (LGPD)
+            </a>
+            <a href="#" class="doc-nav-link" onclick="showSection('contato', this)">
+                <i class="fa-solid fa-envelope-open-text"></i> Contato & DPO
+            </a>
+        </nav>
+
+        <div class="mt-4 p-3 bg-light rounded text-center border">
+            <small class="text-muted d-block mb-2">Precisa de ajuda urgente?</small>
+            <a href="#" class="btn btn-sm btn-outline-dark w-100">Abrir Chamado</a>
+        </div>
+    </aside>
+
+    <main class="doc-content-area animate__animated animate__fadeInUp">
+
+        <div id="intro" class="doc-section active">
+            <h1 class="doc-title">Visão Geral da Privacidade</h1>
+            <p class="doc-text">Bem-vindo ao Hub de Privacidade do <strong>Calangos Tec</strong>. Este documento serve como a fonte única da verdade sobre como operamos, processamos e protegemos os dados dentro do nosso ecossistema de gestão de doações.</p>
+            <p class="doc-text">Nossa arquitetura foi desenhada seguindo os princípios de <em>Privacy by Design</em>, garantindo que a segurança dos seus dados não seja uma reflexão tardia, mas sim a fundação do nosso código.</p>
+
+            <div class="callout info">
+                <strong><i class="fa-solid fa-circle-info me-2"></i>Escopo de Aplicação</strong><br>
+                Esta política se aplica a todos os usuários (Gestores, Doadores e Beneficiários) que acessam a plataforma web, API ou aplicativo mobile do Calangos Tec.
+            </div>
+
+            <h2 class="doc-subtitle">Estrutura do Documento</h2>
+            <p class="doc-text">Utilize o menu lateral para navegar entre os tópicos específicos. Cada seção detalha um aspecto técnico e jurídico da nossa operação.</p>
+
+            <div class="doc-footer-nav text-end">
+                <a href="#" class="nav-btn ms-auto" onclick="triggerNav('coleta')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">1. Coleta de Dados <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="coleta" class="doc-section">
+            <span class="badge bg-primary mb-2">Artigo 1.0</span>
+            <h1 class="doc-title">1. Coleta e Tipos de Dados</h1>
+            <p class="doc-text">Para viabilizar a gestão eficiente de doações, o sistema coleta dados de forma direta (input do usuário) e indireta (telemetria). Abaixo detalhamos o esquema de dados.</p>
+
+            <h2 class="doc-subtitle">1.1. Dados Fornecidos Diretamente</h2>
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Campos Coletados</th>
+                            <th>Obrigatoriedade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Identificação</td>
+                            <td>Nome Completo, CPF/CNPJ, RG</td>
+                            <td><span class="badge bg-danger">Obrigatório</span></td>
+                        </tr>
+                        <tr>
+                            <td>Contato</td>
+                            <td>E-mail, Telefone/WhatsApp, Endereço</td>
+                            <td><span class="badge bg-danger">Obrigatório</span></td>
+                        </tr>
+                        <tr>
+                            <td>Financeiro</td>
+                            <td>Histórico de Doações (Valor, Data, Item)</td>
+                            <td><span class="badge bg-success">Automático</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="doc-subtitle">1.2. Dados de Telemetria</h2>
+            <p class="doc-text">Coletamos logs de acesso, IP de origem, User-Agent e timestamps de requisições à API para fins de auditoria e segurança contra ataques DDoS.</p>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('intro')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> Visão Geral</span>
+                </a>
+                <a href="#" class="nav-btn" onclick="triggerNav('uso')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">2. Uso & Finalidade <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="uso" class="doc-section">
+            <span class="badge bg-primary mb-2">Artigo 2.0</span>
+            <h1 class="doc-title">2. Uso e Finalidade do Tratamento</h1>
+            <p class="doc-text">Não coletamos dados por coletar. Cada byte armazenado possui uma finalidade legal e operacional atrelada à nossa missão de transparência.</p>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="p-4 border rounded h-100">
+                        <i class="fa-solid fa-gears fa-2x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Operacionalização</h5>
+                        <p class="text-muted small">Gerenciar o ciclo de vida da doação, desde a entrada no estoque até a saída para o beneficiário, emitindo comprovantes e relatórios.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 border rounded h-100">
+                        <i class="fa-solid fa-chart-pie fa-2x text-success mb-3"></i>
+                        <h5 class="fw-bold">Business Intelligence</h5>
+                        <p class="text-muted small">Analisar quais itens são mais doados, sazonalidade de doações e retenção de doadores para campanhas de marketing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('coleta')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> 1. Coleta</span>
+                </a>
+                <a href="#" class="nav-btn" onclick="triggerNav('compartilha')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">3. Compartilhamento <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="compartilha" class="doc-section">
+            <span class="badge bg-primary mb-2">Artigo 3.0</span>
+            <h1 class="doc-title">3. Compartilhamento de Dados</h1>
+            <p class="doc-text">O Calangos Tec preza pelo sigilo. Seus dados não são comercializados (vendidos) para terceiros.</p>
+
+            <h2 class="doc-subtitle">Ecossistema de Parceiros</h2>
+            <p class="doc-text">Compartilhamos dados estritamente necessários com provedores de infraestrutura que viabilizam o sistema:</p>
+
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>Microsoft Azure / AWS</strong>
+                        <span class="d-block small text-muted">Hospedagem de Banco de Dados e Servidores</span>
+                    </div>
+                    <span class="badge bg-secondary">Infraestrutura</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>SendGrid / Mailgun</strong>
+                        <span class="d-block small text-muted">Envio de e-mails transacionais e newsletters</span>
+                    </div>
+                    <span class="badge bg-secondary">Comunicação</span>
+                </li>
+            </ul>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('uso')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> 2. Uso</span>
+                </a>
+                <a href="#" class="nav-btn" onclick="triggerNav('seguranca')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">4. Segurança <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="seguranca" class="doc-section">
+            <span class="badge bg-primary mb-2">Artigo 4.0</span>
+            <h1 class="doc-title">4. Segurança da Informação</h1>
+            <p class="doc-text">A segurança é tratada como prioridade zero. Implementamos camadas de defesa em profundidade.</p>
+
+            <div class="callout warning">
+                <strong><i class="fa-solid fa-triangle-exclamation me-2"></i> Aviso de Responsabilidade</strong><br>
+                Embora utilizemos criptografia de ponta, recomendamos que usuários utilizem senhas fortes e autenticação de dois fatores (2FA) quando disponível.
+            </div>
+
+            <h2 class="doc-subtitle">Protocolos Ativos</h2>
+            <ul>
+                <li class="mb-2"><strong>Criptografia em Trânsito:</strong> Todo tráfego é forçado via HTTPS (TLS 1.2+).</li>
+                <li class="mb-2"><strong>Criptografia em Repouso:</strong> Dados sensíveis como senhas são armazenados com Hash e Salt (Argon2 ou PBKDF2).</li>
+                <li class="mb-2"><strong>Backups:</strong> Rotinas diárias de backup criptografado em locações geográficas distintas.</li>
+            </ul>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('compartilha')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> 3. Compartilhamento</span>
+                </a>
+                <a href="#" class="nav-btn" onclick="triggerNav('cookies')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">5. Cookies <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="cookies" class="doc-section">
+            <span class="badge bg-primary mb-2">Artigo 5.0</span>
+            <h1 class="doc-title">5. Política de Cookies</h1>
+            <p class="doc-text">Utilizamos cookies para melhorar a performance e a experiência do usuário. Abaixo, listamos as categorias:</p>
+
+            <div class="row text-center mt-4">
+                <div class="col-md-4">
+                    <div class="p-3 border rounded bg-light">
+                        <i class="fa-solid fa-key text-dark mb-2"></i>
+                        <h6>Essenciais</h6>
+                        <small class="text-muted">Necessários para login e segurança. Não podem ser desligados.</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded bg-light">
+                        <i class="fa-solid fa-chart-bar text-primary mb-2"></i>
+                        <h6>Analíticos</h6>
+                        <small class="text-muted">Google Analytics para entender como você usa o site.</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded bg-light">
+                        <i class="fa-solid fa-bullhorn text-warning mb-2"></i>
+                        <h6>Marketing</h6>
+                        <small class="text-muted">Pixels de rastreamento para campanhas futuras.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('seguranca')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> 4. Segurança</span>
+                </a>
+                <a href="#" class="nav-btn" onclick="triggerNav('lgpd')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">6. Direitos <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="lgpd" class="doc-section">
+            <span class="badge bg-primary mb-2">Artigo 6.0</span>
+            <h1 class="doc-title">6. Seus Direitos (LGPD)</h1>
+            <p class="doc-text">Conforme a Lei 13.709/2018, você é o dono dos seus dados. Garantimos os seguintes direitos:</p>
+
+            <ul class="list-unstyled">
+                <li class="mb-3 p-3 bg-light rounded border-start border-4 border-success">
+                    <strong>1. Direito de Acesso:</strong> Você pode pedir uma cópia de tudo que sabemos sobre você.
+                </li>
+                <li class="mb-3 p-3 bg-light rounded border-start border-4 border-warning">
+                    <strong>2. Direito de Correção:</strong> Viu um dado errado? Pode pedir para arrumar.
+                </li>
+                <li class="mb-3 p-3 bg-light rounded border-start border-4 border-danger">
+                    <strong>3. Direito de Exclusão:</strong> Pode pedir para apagar sua conta e dados (salvo obrigações legais de retenção).
+                </li>
+            </ul>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('cookies')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> 5. Cookies</span>
+                </a>
+                <a href="#" class="nav-btn" onclick="triggerNav('contato')">
+                    <span class="nav-label">Próximo</span>
+                    <span class="nav-title">Contato DPO <i class="fa-solid fa-arrow-right ms-2"></i></span>
+                </a>
+            </div>
+        </div>
+
+        <div id="contato" class="doc-section">
+            <h1 class="doc-title">Fale com o DPO</h1>
+            <p class="doc-text">Se você tem dúvidas, quer exercer seus direitos ou reportar uma falha de segurança, nosso Encarregado de Proteção de Dados está disponível.</p>
+
+            <div class="card border-0 shadow-sm mt-4" style="background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%); color: white;">
+                <div class="card-body p-5 text-center">
+                    <i class="fa-solid fa-envelope-circle-check fa-4x mb-3"></i>
+                    <h2 class="fw-bold">Canal Oficial de Privacidade</h2>
+                    <p class="fs-5">dpo@calangostec.com.br</p>
+                    <p class="small opacity-75">Respondemos em até 72 horas úteis.</p>
+                    <a href="mailto:dpo@calangostec.com.br" class="btn btn-light text-primary fw-bold px-4 mt-3 rounded-pill">Enviar E-mail Agora</a>
+                </div>
+            </div>
+
+            <div class="doc-footer-nav">
+                <a href="#" class="nav-btn" onclick="triggerNav('lgpd')">
+                    <span class="nav-label">Anterior</span>
+                    <span class="nav-title"><i class="fa-solid fa-arrow-left me-2"></i> 6. Direitos</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function showSection(sectionId, elementLink) {
+        document.querySelectorAll('.doc-section').forEach(el => {
+            el.classList.remove('active');
+        });
+
+        document.querySelectorAll('.doc-nav-link').forEach(el => {
+            el.classList.remove('active');
+        });
+
+        document.getElementById(sectionId).classList.add('active');
+
+        if (elementLink) {
+            elementLink.classList.add('active');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerNav(targetId) {
+        const links = document.querySelectorAll('.doc-nav-link');
+        links.forEach(link => {
+            if (link.getAttribute('onclick').includes("'" + targetId + "'")) {
+                link.click();
+            }
+        });
+    }
+</script>

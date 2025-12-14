@@ -1,0 +1,67 @@
+﻿@model CalangosTec.Models.Saida
+
+@{
+    ViewData["Title"] = "Nova Saída";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-lg animate__animated animate__fadeInUp" style="border-radius: 20px; overflow: hidden;">
+
+                <div class="card-header border-0 py-4 text-center" style="background: linear-gradient(135deg, #f0932b 0%, #ffbe76 100%);">
+                    <h3 class="fw-bold text-white mb-0"><i class="fa-solid fa-truck-fast me-2"></i>Registrar Saída</h3>
+                    <p class="text-white-50 mb-0 small">Distribuir item para beneficiário</p>
+                </div>
+
+                <div class="card-body p-5 bg-white">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="NomeItem" class="form-control rounded-pill" placeholder="Nome do Item" />
+                            <label asp-for="NomeItem" class="ps-4 text-muted"><i class="fa-solid fa-box-open me-2"></i>Item a Distribuir</label>
+                            <span asp-validation-for="NomeItem" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Quantidade" type="number" class="form-control rounded-pill" placeholder="Quantidade" min="1" />
+                            <label asp-for="Quantidade" class="ps-4 text-muted"><i class="fa-solid fa-arrow-down me-2"></i>Quantidade (Saída)</label>
+                            <span asp-validation-for="Quantidade" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="DataSaida" type="datetime-local" class="form-control rounded-pill" />
+                            <label asp-for="DataSaida" class="ps-4 text-muted"><i class="fa-solid fa-calendar-day me-2"></i>Data da Entrega</label>
+                            <span asp-validation-for="DataSaida" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <select asp-for="DonatarioId" class="form-control rounded-pill" asp-items="ViewBag.DonatarioId" style="background-color: #f8f9fa;">
+                                <option value="" selected disabled>Selecione o Beneficiário...</option>
+                            </select>
+                            <label asp-for="DonatarioId" class="ps-4 text-muted"><i class="fa-solid fa-hand-holding-heart me-2"></i>Destino (Donatário)</label>
+                            <span asp-validation-for="DonatarioId" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg text-white rounded-pill fw-bold" style="background: #f0932b; box-shadow: 0 4px 15px rgba(240, 147, 43, 0.4); transition: 0.3s;">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Confirmar Envio
+                            </button>
+                            <a asp-action="Index" class="btn btn-light rounded-pill text-muted">
+                                <i class="fa-solid fa-arrow-left me-2"></i>Voltar ao Painel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

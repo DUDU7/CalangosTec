@@ -1,0 +1,65 @@
+﻿@model CalangosTec.Models.Donatario
+
+@{
+    ViewData["Title"] = "Novo Beneficiário";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card border-0 shadow-lg animate__animated animate__fadeInUp" style="border-radius: 20px; overflow: hidden;">
+
+                <div class="card-header border-0 py-4 text-center" style="background: linear-gradient(135deg, #e17055 0%, #fdcb6e 100%);">
+                    <h3 class="fw-bold text-white mb-0"><i class="fa-solid fa-hand-holding-heart me-2"></i>Novo Beneficiário</h3>
+                    <p class="text-white-50 mb-0 small">Cadastro de assistência social</p>
+                </div>
+
+                <div class="card-body p-5 bg-white">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Nome" class="form-control rounded-pill" placeholder="Nome Completo" />
+                            <label asp-for="Nome" class="ps-4 text-muted"><i class="fa-solid fa-user me-2"></i>Nome Completo</label>
+                            <span asp-validation-for="Nome" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Documento" class="form-control rounded-pill" placeholder="CPF/RG" />
+                            <label asp-for="Documento" class="ps-4 text-muted"><i class="fa-solid fa-id-card me-2"></i>Documento (CPF/RG)</label>
+                            <span asp-validation-for="Documento" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Telefone" class="form-control rounded-pill" placeholder="(00) 00000-0000" />
+                            <label asp-for="Telefone" class="ps-4 text-muted"><i class="fa-solid fa-phone me-2"></i>Telefone / WhatsApp</label>
+                            <span asp-validation-for="Telefone" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="Endereco" class="form-control rounded-pill" placeholder="Endereço Completo" />
+                            <label asp-for="Endereco" class="ps-4 text-muted"><i class="fa-solid fa-map-location-dot me-2"></i>Endereço Completo</label>
+                            <span asp-validation-for="Endereco" class="text-danger small ms-3"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg text-white rounded-pill fw-bold" style="background: #e17055; box-shadow: 0 4px 15px rgba(225, 112, 85, 0.4); transition: 0.3s;">
+                                <i class="fa-solid fa-check me-2"></i>Salvar Registro
+                            </button>
+                            <a asp-action="Index" class="btn btn-light rounded-pill text-muted">
+                                <i class="fa-solid fa-arrow-left me-2"></i>Voltar à Lista
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

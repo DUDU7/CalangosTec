@@ -1,0 +1,155 @@
+﻿@model IEnumerable<CalangosTec.Models.Funcionario>
+
+@{
+    ViewData["Title"] = "Gestão de Equipe";
+
+    // Cálculos de KPI
+    var total = Model.Count();
+    var admins = Model.Count(x => x.Perfil.ToString().ToLower().Contains("admin"));
+    var operadores = total - admins;
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4 animate__animated animate__fadeInDown">
+    <div>
+        <h6 class="text-uppercase text-muted ls-1 mb-1">Administração</h6>
+        <h2 class="fw-bold text-dark display-6">Equipe <span style="color: #0984e3;">Calangos</span></h2>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-glow btn-lg text-white rounded-pill px-4" style="background: linear-gradient(135deg, #0984e3, #74b9ff); box-shadow: 0 4px 15px rgba(9, 132, 227, 0.4);">
+            <i class="fa-solid fa-user-plus me-2"></i>Novo Colaborador
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-5 animate__animated animate__fadeInUp">
+    <div class="col-md-4">
+        <div class="summary-card royal">
+            <i class="fa-solid fa-users-gear summary-icon" style="color: #0984e3;"></i>
+            <p class="summary-value">@total</p>
+            <span class="summary-label">Total de Colaboradores</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card" style="border-left-color: #fdcb6e;">
+            <i class="fa-solid fa-user-shield summary-icon" style="color: #fdcb6e;"></i>
+            <p class="summary-value">@admins</p>
+            <span class="summary-label">Administradores</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card" style="border-left-color: #636e72;">
+            <i class="fa-solid fa-user-tag summary-icon" style="color: #636e72;"></i>
+            <p class="summary-value">@operadores</p>
+            <span class="summary-label">Operadores / Comuns</span>
+        </div>
+    </div>
+</div>
+
+<div class="animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="position-relative">
+            <i class="fa-solid fa-search text-muted position-absolute" style="left: 15px; top: 14px;"></i>
+            <input type="text" id="searchInput" class="search-float ps-5" placeholder="Buscar por nome, email ou perfil...">
+        </div>
+        <div class="text-muted small">
+            <i class="fa-solid fa-lock me-1"></i> Dados sensíveis protegidos
+        </div>
+    </div>
+
+    <div class="glass-table-container">
+        <div class="table-responsive">
+            <table class="table-premium">
+                <thead style="background: linear-gradient(90deg, #0984e3 0%, #74b9ff 100%);">
+                    <tr>
+                        <th width="80" class="text-center">Avatar</th>
+                        <th>Colaborador</th>
+                        <th>Acesso (Email)</th>
+                        <th>Nível de Permissão</th>
+                        <th>Segurança</th>
+                        <th class="text-end pe-4">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="equipeTable">
+                    @foreach (var item in Model)
+                    {
+                        string iniciais = string.IsNullOrEmpty(item.Nome) ? "?" : item.Nome.Substring(0, 1).ToUpper();
+                        if (!string.IsNullOrEmpty(item.Nome) && item.Nome.Contains(" "))
+                        {
+                            var partes = item.Nome.Split(' ');
+                            if (partes.Length > 1) iniciais += partes[1].Substring(0, 1).ToUpper();
+                        }
+
+                        bool isAdmin = item.Perfil.ToString().ToLower().Contains("admin");
+
+                        <tr>
+                            <td class="text-center">
+                                <div class="avatar-gradient-blue mx-auto">@iniciais</div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold text-dark" style="font-size: 1rem;">@item.Nome</span>
+                                    <span class="text-muted small">ID: #@item.Id</span>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="mailto:@item.Email" class="text-decoration-none fw-bold" style="color: #636e72;">
+                                    @item.Email
+                                </a>
+                            </td>
+                            <td>
+                                @if (isAdmin)
+                                {
+                                    <span class="role-badge admin">
+                                        <i class="fa-solid fa-crown"></i> @item.Perfil
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="role-badge user">
+                                        <i class="fa-regular fa-user"></i> @item.Perfil
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <span class="password-masked" title="A senha está criptografada">•••••••</span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action edit" title="Editar Perfil">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-action details" title="Ver Detalhes">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action delete" title="Remover Acesso">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-solid fa-user-astronaut fa-3x text-muted mb-3 opacity-25"></i>
+                <h5 class="text-muted fw-bold">Nenhum colaborador encontrado</h5>
+                <p class="text-muted">Cadastre o primeiro administrador do sistema.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#equipeTable tr');
+
+        rows.forEach(row => {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>

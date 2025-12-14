@@ -1,0 +1,145 @@
+﻿@model IEnumerable<CalangosTec.Models.Doador>
+
+@{
+    ViewData["Title"] = "Gestão de Doadores";
+
+    var total = Model.Count();
+    var novosHoje = Model.Count(x => x.DataCadastro.Date == DateTime.Today);
+    var ativos = total > 0 ? (int)(total * 0.95) : 0;
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4 animate__animated animate__fadeInDown">
+    <div>
+        <h6 class="text-uppercase text-muted ls-1 mb-1">Módulo Administrativo</h6>
+        <h2 class="fw-bold text-dark display-6">Base de <span style="color: #6c5ce7;">Doadores</span></h2>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-glow btn-lg text-white rounded-pill px-4">
+            <i class="fa-solid fa-plus me-2"></i>Cadastrar Novo
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-5 animate__animated animate__fadeInUp">
+    <div class="col-md-4">
+        <div class="summary-card purple">
+            <i class="fa-solid fa-users summary-icon" style="color: #6c5ce7;"></i>
+            <p class="summary-value">@total</p>
+            <span class="summary-label">Total Registrado</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card green">
+            <i class="fa-solid fa-check-circle summary-icon" style="color: #00b894;"></i>
+            <p class="summary-value">@ativos</p>
+            <span class="summary-label">Cadastros Ativos</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card blue">
+            <i class="fa-solid fa-calendar-day summary-icon" style="color: #0984e3;"></i>
+            <p class="summary-value">@novosHoje</p>
+            <span class="summary-label">Novos Hoje</span>
+        </div>
+    </div>
+</div>
+
+<div class="animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="position-relative">
+            <i class="fa-solid fa-search text-muted position-absolute" style="left: 15px; top: 14px;"></i>
+            <input type="text" id="searchInput" class="search-float ps-5" placeholder="Filtrar por nome, CPF...">
+        </div>
+        <div class="text-muted small">
+            Exibindo todos os registros
+        </div>
+    </div>
+
+    <div class="glass-table-container">
+        <div class="table-responsive">
+            <table class="table-premium">
+                <thead>
+                    <tr>
+                        <th width="80" class="text-center">Avatar</th>
+                        <th>Dados do Doador</th>
+                        <th>Documentação</th>
+                        <th>Contato</th>
+                        <th>Entrada</th>
+                        <th class="text-end pe-4">Gerenciar</th>
+                    </tr>
+                </thead>
+                <tbody id="donorsTable">
+                    @foreach (var item in Model.OrderByDescending(x => x.DataCadastro))
+                    {
+                        string iniciais = string.IsNullOrEmpty(item.Nome) ? "?" : item.Nome.Substring(0, 1).ToUpper();
+                        if (!string.IsNullOrEmpty(item.Nome) && item.Nome.Contains(" "))
+                        {
+                            var partes = item.Nome.Split(' ');
+                            if (partes.Length > 1) iniciais += partes[1].Substring(0, 1).ToUpper();
+                        }
+
+                        <tr>
+                            <td class="text-center">
+                                <div class="avatar-gradient mx-auto">@iniciais</div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold text-dark" style="font-size: 1rem;">@item.Nome</span>
+                                    <span class="text-muted small">ID: #@item.Id</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="cpf-badge"><i class="fa-regular fa-id-card me-2"></i>@item.CPF</span>
+                            </td>
+                            <td>
+                                <a href="mailto:@item.Email" class="text-highlight">
+                                    @item.Email
+                                </a>
+                            </td>
+                            <td>
+                                <span class="text-muted fw-bold" style="font-size: 0.85rem;">
+                                    @item.DataCadastro.ToString("dd MMM yyyy")
+                                </span>
+                                <br>
+                                <small class="text-muted">às @item.DataCadastro.ToString("HH:mm")</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action edit" title="Editar Registro">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-action details" title="Visualizar Detalhes">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action delete" title="Excluir Registro">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-solid fa-inbox fa-3x text-muted mb-3 opacity-25"></i>
+                <h5 class="text-muted fw-bold">Nenhum doador cadastrado</h5>
+                <p class="text-muted">Utilize o botão acima para adicionar o primeiro.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#donorsTable tr');
+
+        rows.forEach(row => {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>

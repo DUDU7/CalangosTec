@@ -1,0 +1,152 @@
+﻿@model IEnumerable<CalangosTec.Models.Doacao>
+
+@{
+    ViewData["Title"] = "Registro de Doações";
+
+    var totalItens = Model.Sum(x => x.Quantidade);
+    var entradasHoje = Model.Count(x => x.DataDoacao.Date == DateTime.Today);
+
+    var doadoresUnicos = Model.Select(x => x.DoadorId).Distinct().Count();
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4 animate__animated animate__fadeInDown">
+    <div>
+        <h6 class="text-uppercase text-muted ls-1 mb-1">Controle de Estoque</h6>
+        <h2 class="fw-bold text-dark display-6">Entradas de <span style="color: #00b894;">Doações</span></h2>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-glow btn-lg text-white rounded-pill px-4" style="background: linear-gradient(135deg, #00b894, #00cec9); box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4);">
+            <i class="fa-solid fa-box-open me-2"></i>Registrar Entrada
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-5 animate__animated animate__fadeInUp">
+    <div class="col-md-4">
+        <div class="summary-card emerald">
+            <i class="fa-solid fa-boxes-stacked summary-icon" style="color: #00b894;"></i>
+            <p class="summary-value">@totalItens</p>
+            <span class="summary-label">Itens em Estoque</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card purple">
+            <i class="fa-solid fa-hand-holding-heart summary-icon" style="color: #6c5ce7;"></i>
+            <p class="summary-value">@doadoresUnicos</p>
+            <span class="summary-label">Doadores Participantes</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="summary-card blue">
+            <i class="fa-solid fa-calendar-check summary-icon" style="color: #0984e3;"></i>
+            <p class="summary-value">@entradasHoje</p>
+            <span class="summary-label">Entradas Hoje</span>
+        </div>
+    </div>
+</div>
+
+<div class="animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="position-relative">
+            <i class="fa-solid fa-search text-muted position-absolute" style="left: 15px; top: 14px;"></i>
+            <input type="text" id="searchInput" class="search-float ps-5" placeholder="Buscar por item, doador...">
+        </div>
+        <div class="text-muted small">
+            Histórico completo de entradas
+        </div>
+    </div>
+
+    <div class="glass-table-container">
+        <div class="table-responsive">
+            <table class="table-premium">
+                <thead style="background: linear-gradient(90deg, #00b894 0%, #00cec9 100%);">
+                    <tr>
+                        <th width="80" class="text-center">Tipo</th>
+                        <th>Item Recebido</th>
+                        <th>Origem (Doador)</th>
+                        <th>Data da Entrada</th>
+                        <th class="text-end pe-4">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="doacoesTable">
+                    @foreach (var item in Model.OrderByDescending(x => x.DataDoacao))
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <div class="item-icon-green mx-auto">
+                                    <i class="fa-solid fa-box-open"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold text-dark" style="font-size: 1.05rem;">@item.NomeItem</span>
+                                    <div class="mt-1">
+                                        <span class="qty-badge">
+                                            <i class="fa-solid fa-arrow-up"></i> @item.Quantidade un
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.Doador != null)
+                                {
+                                    <a asp-controller="Doadores" asp-action="Details" asp-route-id="@item.DoadorId" class="donor-link" title="Ver Doador">
+                                        <i class="fa-regular fa-user-circle"></i>
+                                        <div>
+                                            <span class="d-block">@(item.Doador.Nome ?? "Doador não identificado")</span>
+                                            <small class="text-muted" style="font-weight: normal; font-size: 0.8rem;">CPF: @item.Doador.CPF</small>
+                                        </div>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic">-- Doador Excluído --</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="fw-bold text-secondary">
+                                    @item.DataDoacao.ToString("dd/MM/yyyy")
+                                </span>
+                                <br>
+                                <small class="text-muted">@item.DataDoacao.ToString("HH:mm")</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action edit" title="Editar Lançamento">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-action details" title="Detalhes">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action delete" title="Estornar/Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-solid fa-dolly fa-3x text-muted mb-3 opacity-25"></i>
+                <h5 class="text-muted fw-bold">Nenhuma doação registrada</h5>
+                <p class="text-muted">O estoque está vazio. Registre uma entrada acima.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#doacoesTable tr');
+
+        rows.forEach(row => {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>
